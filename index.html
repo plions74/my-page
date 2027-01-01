@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>박상환 (뿌와와)</title>
+
+  <style>
+    /* 색상 모음: 여기 값만 바꾸면 페이지 전체 색이 바뀝니다 */
+    :root {
+      --background: #12352c;  /* 바탕색 */
+      --text: #f3f1e7;        /* 글자색 */
+      --soft: #a9c2b6;        /* 연한 글자색 */
+      --line: #37594e;        /* 구분선 색 */
+      --point: #ff9b54;       /* 포인트 색 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    main {
+      max-width: 960px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 64px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* 이름 영역 */
+    h1 {
+      font-size: clamp(64px, 16vw, 168px);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+    }
+
+    .nickname {
+      margin: 12px 0 72px;
+      color: var(--point);
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 700;
+    }
+
+    /* 하는 일, 취미 영역 */
+    section {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 24px;
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      color: var(--soft);
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .company { font-size: 28px; font-weight: 700; line-height: 1.3; }
+    .team { margin-top: 6px; color: var(--soft); font-size: 18px; }
+
+    .hobbies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 56px;
+      list-style: none;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .hobbies li { display: flex; align-items: center; gap: 12px; }
+
+    .hobbies svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: var(--point);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* 휴대폰처럼 좁은 화면 */
+    @media (max-width: 600px) {
+      section { grid-template-columns: 1fr; gap: 12px; }
+      .nickname { margin-bottom: 48px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <!-- 이름과 닉네임 -->
+    <header>
+      <h1>박상환</h1>
+      <p class="nickname">뿌와와</p>
+    </header>
+
+    <!-- 하는 일 -->
+    <section>
+      <h2>하는 일</h2>
+      <div>
+        <p class="company">삼성전자</p>
+        <p class="team">반도체 사업부, 메모리</p>
+      </div>
+    </section>
+
+    <!-- 취미: <li>부터 </li>까지가 취미 하나입니다 -->
+    <section>
+      <h2>취미</h2>
+      <ul class="hobbies">
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 12 8l6 11 4-6 8 14Z"/></svg>
+          등산
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 16h10M7 8h4v16H7zM21 8h4v16h-4zM3 12v8M29 12v8"/></svg>
+          헬스
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 26V4l12 6-12 6"/><ellipse cx="13" cy="26" rx="9" ry="3"/></svg>
+          골프
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
